@@ -1,7 +1,7 @@
 import urllib.request
 import re
 
-url = 'https://luthfi-portfolio.vercel.app/'
+url = 'https://luthfi-fauzan-portfolio.vercel.app/'
 try:
     req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
     with urllib.request.urlopen(req, timeout=15) as res:

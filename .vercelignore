@@ -1,0 +1,8 @@
+assets/papers/
+assets/audio/*.mp4
+assets/audio/_originals/
+assets/video/_originals/
+assets/video/*Montage*
+assets/video/*Edelkrone*
+assets/video/Rhythm_Portfolio_Showcase.mp4
+PORTFOLIO_*.md
