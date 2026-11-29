@@ -2640,7 +2640,7 @@ const STRATEGIC_DISCIPLINES = {
     id: "chess",
     theme: "chess",
     title: "Chess — Competitive Strategy",
-    kicker: "ACTIVE FEED · CHESS STRATEGY",
+    kicker: "REPRESENTATIVE REEL · CHESS STRATEGY",
     badge: "Campus & IAPI Champion",
     description: "Deep positional play, dynamic tactical foresight, and sharp opening theoretical preparation. Campus and national competitive tournament champion.",
     repertoireLabel: "Favorite Repertoire:",
@@ -2653,27 +2653,27 @@ const STRATEGIC_DISCIPLINES = {
     id: "geoguessr",
     theme: "geoguessr",
     title: "GeoGuessr — Regional Topography",
-    kicker: "ACTIVE FEED · GEOGUESSR TOPOGRAPHY",
+    kicker: "REPRESENTATIVE REEL · GEOGUESSR TOPOGRAPHY",
     badge: "European Meta Specialist",
     description: "High-accuracy regional deduction via architectural nuances, flora geography, utility infrastructure, road meta, and linguistic visual cues.",
     repertoireLabel: "Domain Focus:",
     repertoireLine: "European Meta · Regional Topography · High-Accuracy Location Inference",
     videoSrc: "assets/video/geoguessr-showcase.mp4",
-    videoTitle: "GeoGuessr European Meta Deduction",
+    videoTitle: "GeoGuessr Competitive Topography Showcase (Representative Reel)",
     focus: "European Meta Deduction"
   },
   rhythm: {
     id: "rhythm",
     theme: "rhythm",
     title: "Rhythm Games — High-BPM Kinetic Reflexes",
-    kicker: "ACTIVE FEED · KINETIC REFLEXES",
+    kicker: "REPRESENTATIVE REEL · KINETIC REFLEXES",
     badge: "High-BPM Kinetic Reflexes",
     description: "Million Master in Cytus; elite multi-finger coordination across VOEZ, Deemo, Dynamix, BanG Dream!, and osu! Directly connects multi-finger kinetic speed to virtuoso classical piano mechanics.",
     repertoireLabel: "Kinetic Link:",
     repertoireLine: "Directly connects multi-finger kinetic speed & finger independence to virtuoso classical piano mechanics.",
     videoSrc: "assets/video/rhythm-showcase.mp4",
-    videoTitle: "High-BPM Multi-Finger Finger Cam & Play",
-    focus: "Million Master Multi-Finger Showcase"
+    videoTitle: "High-BPM Multi-Finger Rhythm Showcase (Representative Reel)",
+    focus: "Representative Kinetic Discipline Reel"
   }
 };
 
