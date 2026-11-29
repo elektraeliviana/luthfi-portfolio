@@ -2653,13 +2653,13 @@ const STRATEGIC_DISCIPLINES = {
     id: "geoguessr",
     theme: "geoguessr",
     title: "GeoGuessr — Regional Topography",
-    kicker: "REPRESENTATIVE REEL · GEOGUESSR TOPOGRAPHY",
+    kicker: "ACTIVE FEED · GEOGUESSR TOPOGRAPHY",
     badge: "European Meta Specialist",
     description: "High-accuracy regional deduction via architectural nuances, flora geography, utility infrastructure, road meta, and linguistic visual cues.",
     repertoireLabel: "Domain Focus:",
     repertoireLine: "European Meta · Regional Topography · High-Accuracy Location Inference",
     videoSrc: "assets/video/geoguessr-showcase.mp4",
-    videoTitle: "GeoGuessr Competitive Topography Showcase (Representative Reel)",
+    videoTitle: "GeoGuessr European Meta Deduction",
     focus: "European Meta Deduction"
   },
   rhythm: {
