@@ -981,7 +981,7 @@ section {
   display: flex;
   align-items: center;
   justify-content: center;
-  opacity: 0.06;
+  opacity: 0.26; /* V4.1.3: aligned with TASK-UX-13 (final value set there) */
   overflow: hidden;
 }
 
@@ -3555,9 +3555,21 @@ p, .about-bio, .section-desc, .companion-desc, .flagship-abstract {
 
 .about-cta {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 1rem;
+  align-items: center;
+  gap: 0.85rem 1rem;
   margin-top: 0.5rem;
+}
+
+@media (max-width: 520px) {
+  .about-cta {
+    gap: 0.65rem;
+  }
+  .about-cta .btn-sm {
+    padding: 0.5rem 0.95rem;
+    font-size: 0.72rem;
+  }
 }
 
 /* 4. Flagship Research Showcase (Option 1) */
@@ -5940,10 +5952,6 @@ p, .about-bio, .section-desc, .companion-desc, .flagship-abstract {
   50%      { opacity: 1; }
 }
 
-.about-botanical-watermark svg {
-  animation: watermarkBreath 14s ease-in-out infinite;
-}
-
 .pillar-watermark svg {
   animation: watermarkBreath 16s ease-in-out infinite;
 }
@@ -6259,16 +6267,8 @@ body {
 }
 
 /* ── Phase 3: About Magnolia 60s Harmonic Axis & Cultural Wax Seals ── */
-.about-botanical-watermark svg {
-  animation: watermarkBreath 14s ease-in-out infinite, magnoliaHarmonicDrift 60s linear infinite !important;
-  transform-origin: center center;
-}
-
-@keyframes magnoliaHarmonicDrift {
-  0%   { transform: rotate(0deg) scale(1); }
-  50%  { transform: rotate(3deg) scale(1.03); }
-  100% { transform: rotate(0deg) scale(1); }
-}
+/* V4.1.3: legacy whole-SVG magnoliaHarmonicDrift / watermarkBreath !important override
+   removed — #about's Tree of Life is now choreographed per-layer (TASK-UX-13 + V4.1.3 block at EOF). */
 
 .lang-card.revealed .lang-iso-badge {
   animation: waxSealStamp 0.65s cubic-bezier(0.34, 1.35, 0.64, 1) both 0.25s;
@@ -7408,13 +7408,14 @@ footer.footer-minimal::before {
   max-height: 980px;
   aspect-ratio: 1200 / 1050;
   display: block;
-  opacity: 0.12;
+  opacity: 0.26; /* V4.1.3: museum-plate legibility on obsidian */
   overflow: hidden;
   pointer-events: none;
   z-index: 0;
 }
-.about-botanical-watermark svg { width: 100%; height: 100%; animation: aboutTreeBreath 16s ease-in-out infinite; }
-@keyframes aboutTreeBreath { 0%, 100% { opacity: 0.82; } 50% { opacity: 1; } }
+/* V4.1.3: breathing now lives on the per-layer groups (.about-tree-trunk / -roots / -crown), not the whole SVG */
+.about-botanical-watermark svg { width: 100%; height: 100%; }
+@keyframes aboutTreeBreath { 0%, 100% { opacity: 0.74; } 50% { opacity: 1; } }
 
 .about-celestial-frame {
   position: absolute;
@@ -7450,7 +7451,7 @@ footer.footer-minimal::before {
 }
 
 @media (max-width: 767px) {
-  .about-botanical-watermark { opacity: 0.08; width: 640px; max-width: none; }
+  .about-botanical-watermark { opacity: 0.15; width: 640px; max-width: none; }
   .about-celestial-frame { display: none; }
 }
 
@@ -7813,8 +7814,8 @@ button.cert-link-standby:hover { color: #dfc285; }
 
 /* ── 3. Global polish ── */
 .about-botanical-watermark {
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 98%);
-  mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 98%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 76%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 76%, transparent 100%);
 }
 .works-filter { margin-inline: auto; }
 
@@ -7939,3 +7940,159 @@ button.cert-link-standby:hover { color: #dfc285; }
 .reading-room-prose .katex-display { margin: 0; }
 .reading-room-note a { color: #C5A059; text-decoration: underline; text-underline-offset: 3px; }
 .reading-room-note a:hover { color: #dfc285; }
+
+/* ── 8. Mobile hardening (375px): zero horizontal overflow, working hamburger menu ── */
+@media (max-width: 960px) {
+  .salon-console { grid-template-columns: minmax(0, 1fr); }
+}
+.salon-program,
+.salon-stage,
+.stage-urtext-container,
+.salon-track-item .track-info { min-width: 0; }
+.urtext-staff-header { flex-wrap: wrap; }
+.salon-track-item .track-meta { flex-wrap: wrap; }
+@media (max-width: 480px) {
+  .contact-email { font-size: clamp(0.95rem, 5vw, 1.3rem); padding-inline: var(--space-md); max-width: 100%; }
+}
+
+/* The markup uses .hamburger (+ #navbar.menu-open, toggled in js/app.js) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0.5rem;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: #e8e0d0;
+  border-radius: 2px;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+}
+@media (max-width: 768px) {
+  .hamburger { display: flex; }
+  #navbar.menu-open .hamburger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  #navbar.menu-open .hamburger span:nth-child(2) { opacity: 0; }
+  #navbar.menu-open .hamburger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  #navbar.menu-open .nav-links {
+    display: flex;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1.1rem 1rem 1.4rem;
+    background: rgba(10, 10, 14, 0.96);
+    border: 1px solid rgba(197, 160, 89, 0.26);
+    border-radius: 14px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
+  }
+  #navbar .nav-container { gap: 0.75rem; padding-inline: var(--space-md); }
+}
+
+/* ── 9. V4.1.3 · #about Celestial Florilegium kinetics + CTA polish ──
+      Per-layer SVG choreography (rotate / opacity / scale only). The legacy whole-SVG
+      watermarkBreath + magnoliaHarmonicDrift override was removed; nothing here uses !important. ── */
+.about-tree-astrolabe,
+.about-tree-crown,
+.about-tree-trunk,
+.about-tree-roots { transform-box: view-box; }
+
+.about-tree-astrolabe {
+  transform-origin: 600px 420px;
+  animation: aboutAstrolabeTurn 140s linear infinite;
+}
+@keyframes aboutAstrolabeTurn { to { transform: rotate(360deg); } }
+
+.about-tree-crown {
+  transform-origin: 600px 176px;
+  animation: aboutCrownHalo 10s ease-in-out infinite;
+}
+@keyframes aboutCrownHalo {
+  0%, 100% { opacity: 0.72; transform: scale(1); }
+  50%      { opacity: 1;    transform: scale(1.025); }
+}
+
+.about-tree-trunk { animation: aboutTreeBreath 16s ease-in-out infinite; }
+.about-tree-roots { animation: aboutTreeBreath 16s ease-in-out -8s infinite; }
+
+/* Antique-gold filigree corners breathe in counterpoint with the frame hairline (opacity only,
+   so the mirrored scale() transforms on each corner stay untouched). */
+.about-corner-filigree { animation: aboutFiligreeBreath 12s ease-in-out infinite; }
+.about-corner-filigree.corner-tr { animation-delay: -3s; }
+.about-corner-filigree.corner-br { animation-delay: -6s; }
+.about-corner-filigree.corner-bl { animation-delay: -9s; }
+@keyframes aboutFiligreeBreath {
+  0%, 100% { opacity: 0.38; }
+  50%      { opacity: 0.62; }
+}
+
+/* #about CTA row: three equal-weight ghost buttons, restrained champagne-gold hover, zero layout shift */
+.about-cta .btn-sm {
+  justify-content: center;
+  min-width: 11rem;
+  text-align: center;
+  line-height: 1.25;
+  transition:
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.about-cta .btn-sm:hover,
+.about-cta .btn-sm:focus-visible {
+  color: #E8D5B5;
+  background: rgba(201, 168, 76, 0.1);
+  border-color: rgba(232, 213, 181, 0.7);
+  box-shadow: 0 6px 22px rgba(201, 168, 76, 0.18), 0 0 0 1px rgba(232, 213, 181, 0.1);
+  transform: translateY(-2px);
+}
+.about-cta .btn-sm:focus-visible { outline: 2px solid #E8D5B5; outline-offset: 3px; }
+.about-cta .btn-sm:active { transform: translateY(0); transition-duration: 0.12s; }
+
+@media (max-width: 767px) {
+  /* Heavy astrolabe stays still on small screens (SVG children repaint on the main thread) */
+  .about-tree-astrolabe { animation: none; }
+}
+@media (max-width: 520px) {
+  /* 2 + 1 centred pyramid: VIEW CREDENTIALS · VIEW PORTFOLIO / DOWNLOAD CV */
+  .about-cta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+    width: 100%;
+    max-width: 22rem;
+    margin-inline: auto;
+  }
+  .about-cta .btn-sm {
+    min-width: 0;
+    width: 100%;
+    padding: 0.55rem 0.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+  }
+  .about-cta .btn-sm:nth-child(3) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 0.325rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-tree-astrolabe,
+  .about-tree-crown,
+  .about-tree-trunk,
+  .about-tree-roots,
+  .about-corner-filigree { animation: none; }
+  .about-cta .btn-sm,
+  .about-cta .btn-sm:hover,
+  .about-cta .btn-sm:focus-visible,
+  .about-cta .btn-sm:active { transition: none; transform: none; }
+}
