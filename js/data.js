@@ -275,10 +275,10 @@ window.PROFILE_DATA = {
     "Technical & Operational": [
       "Python · pandas · NumPy",
       "NLP Preprocessing & Text Analysis",
-      "Microsoft Power Automate",
-      "Microsoft Power Apps",
-      "Generative AI Agents (Foundry)",
-      "Git · VS Code · Google Colab",
+      "Microsoft Excel",
+      "Microsoft Word",
+      "Git / GitHub",
+      "VS Code",
       "ETL Pipeline Engineering",
       "Process Automation Architecture",
       "Mathematical Modal Logic",
@@ -353,142 +353,92 @@ window.PROFILE_DATA = {
   ],
   "tools_ecosystem": [
     {
-      "category": "Automation & AI",
+      "category": "Operations, Office & Reporting",
       "tools": [
         {
-          "name": "Microsoft Power Automate",
-          "icon": "⚡",
-          "capability": "Enterprise workflow & API robotic process automation"
+          "name": "Microsoft Excel",
+          "icon": "assets/icons/microsoft-excel.svg",
+          "capability": "Order reconciliation, VLOOKUP/IF, pivot tables & staff and moderation tracking"
         },
         {
-          "name": "Python (NumPy / pandas)",
-          "icon": "🐍",
-          "capability": "High-performance scientific computing & data pipelines"
-        },
-        {
-          "name": "Julia",
-          "icon": "🟣",
-          "capability": "High-velocity scientific simulation & numerical algorithms"
-        },
-        {
-          "name": "Microsoft Power Apps",
-          "icon": "📱",
-          "capability": "Custom business solutions & internal utility tooling"
-        },
-        {
-          "name": "Google AI Studio",
-          "icon": "✨",
-          "capability": "Multimodal LLM architecture & prompt agent engineering"
-        },
-        {
-          "name": "Azure AI Foundry",
-          "icon": "assets/icons/foundry.png",
-          "capability": "Autonomous Azure AI Agent orchestration, model evaluations & enterprise RAG workflows"
-        }
-      ]
-    },
-    {
-      "category": "Data & Analysis",
-      "tools": [
-        {
-          "name": "Microsoft Power BI",
-          "icon": "📊",
-          "capability": "Interactive business intelligence & executive analytics dashboards"
-        },
-        {
-          "name": "Looker Studio",
-          "icon": "📈",
-          "capability": "Multi-source cloud reporting & visual metric telemetry"
-        },
-        {
-          "name": "Google Colab",
-          "icon": "☁️",
-          "capability": "Cloud GPU Jupyter notebooks & ML model execution"
-        },
-        {
-          "name": "FRED (Federal Reserve Data)",
-          "icon": "🏛️",
-          "capability": "Macroeconomic empirical research & monetary data analysis"
+          "name": "Microsoft Word",
+          "icon": "assets/icons/microsoft-word.svg",
+          "capability": "SOP & rulebook amendments (81 pp.), SWOT reviews & conflict logs"
         },
         {
           "name": "MetaTrader",
-          "icon": "📉",
-          "capability": "Algorithmic quantitative strategies & technical execution"
+          "icon": "assets/icons/metatrader.png",
+          "capability": "Daily market briefings, technical charting & price-level analysis (MT4)"
         },
         {
           "name": "Clockify",
-          "icon": "⏱️",
-          "capability": "Granular time analytics, operational audit & productivity tracking"
-        }
-      ]
-    },
-    {
-      "category": "Math & Bioscience",
-      "tools": [
-        {
-          "name": "SymPy",
-          "icon": "∫",
-          "capability": "Symbolic modal calculus, algebra & mathematical verification"
-        },
-        {
-          "name": "GeoGebra",
-          "icon": "📐",
-          "capability": "Dynamic geometric constructions & coordinate space mapping"
-        },
-        {
-          "name": "Desmos Graphing",
-          "icon": "📈",
-          "capability": "Advanced parametric plotting & curve visualization"
-        },
-        {
-          "name": "NCBI BLAST",
-          "icon": "🧬",
-          "capability": "Genomic alignment & nucleotide bio-sequence comparisons"
-        },
-        {
-          "name": "iNaturalist",
-          "icon": "🌿",
-          "capability": "Field taxonomy observation, plant metadata & species mapping"
-        },
-        {
-          "name": "Global Biodiversity (GBIF)",
-          "icon": "🌍",
-          "capability": "Spatial biogeography datasets & biodiversity distribution"
-        }
-      ]
-    },
-    {
-      "category": "Music, Media & Knowledge",
-      "tools": [
-        {
-          "name": "MuseScore Studio",
-          "icon": "🎼",
-          "capability": "Orchestral score engraving, polyphony & classical transcription"
-        },
-        {
-          "name": "IMSLP",
-          "icon": "📚",
-          "capability": "Urtext musicological canon research & historical manuscripts"
-        },
-        {
-          "name": "Krita",
-          "icon": "🎨",
-          "capability": "Digital canvas illustration, tonal shading & botanical realism"
-        },
-        {
-          "name": "DaVinci Resolve",
-          "icon": "🎬",
-          "capability": "Color grading, performance mastering & audio-visual production"
-        },
-        {
-          "name": "Obsidian",
-          "icon": "💎",
-          "capability": "Graph-linked zettelkasten synthesis & research repository"
+          "icon": "assets/icons/clockify.png",
+          "capability": "Time tracking, operational audits & shift productivity logging"
         },
         {
           "name": "Notion",
-          "icon": "📓",
-          "capability": "Systematic project taxonomies, database design & life OS"
+          "icon": "assets/icons/notion.png",
+          "capability": "Project databases & documentation hubs"
+        }
+      ]
+    },
+    {
+      "category": "Code, AI & Developer Workflow",
+      "tools": [
+        {
+          "name": "Python (NumPy / pandas)",
+          "icon": "assets/icons/python-seeklogo.png",
+          "capability": "Automated CSV/ETL data cleaning, desktop apps & first-principles ML"
+        },
+        {
+          "name": "VS Code",
+          "icon": "assets/icons/visual-studio-code.png",
+          "capability": "Main editor for Python pipelines, web projects & CLI tools"
+        },
+        {
+          "name": "Git / GitHub",
+          "icon": "assets/icons/github.svg",
+          "capability": "Version control, public repositories & automated Vercel deployments"
+        },
+        {
+          "name": "Google AI Studio",
+          "icon": "assets/icons/google-ai-studio.png",
+          "capability": "Gemini API prototyping & prompt engineering"
+        },
+        {
+          "name": "Antigravity",
+          "icon": "assets/icons/antigravity.svg",
+          "capability": "AI-assisted coding for multi-file projects & workflow automation"
+        }
+      ]
+    },
+    {
+      "category": "Research, Music & Creative Craft",
+      "tools": [
+        {
+          "name": "Obsidian",
+          "icon": "assets/icons/obsidian.svg",
+          "capability": "Graph-linked personal knowledge base & research synthesis"
+        },
+        {
+          "name": "IMSLP",
+          "icon": "assets/icons/imslp.svg",
+          "capability": "Classical urtext score study & piano repertoire reference"
+        },
+        {
+          "name": "Krita",
+          "icon": "assets/icons/krita.svg",
+          "capability": "Digital illustration, tonal shading & botanical realism"
+        },
+        {
+          "name": "DaVinci Resolve",
+          "icon": "assets/icons/davinci-resolve.png",
+          "capability": "Video editing, color grading & mastering of performance recordings"
+        },
+        {
+          "name": "iNaturalist",
+          "icon": "assets/icons/inaturalist.svg",
+          "capability": "Field botanical observation, plant taxonomy & species logging"
         }
       ]
     }

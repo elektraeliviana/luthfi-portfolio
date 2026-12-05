@@ -4253,6 +4253,17 @@ p, .about-bio, .section-desc, .companion-desc, .flagship-abstract {
   position: relative;
 }
 
+.tools-grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(1.6rem, 2.5vw, 2.2rem) clamp(1.1rem, 2.2vw, 1.75rem);
+  position: relative;
+}
+
+.tools-grid-5 .tool-popover {
+  max-width: 215px;
+}
+
 @media (max-width: 1100px) {
   .tools-grid-6 {
     grid-template-columns: repeat(3, 1fr);
@@ -4260,10 +4271,28 @@ p, .about-bio, .section-desc, .companion-desc, .flagship-abstract {
   }
 }
 
+/* Tablet: 3 + 2, with the second row centred (6-track grid, each card spans 2) */
+@media (max-width: 960px) {
+  .tools-grid-5 {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 2rem 1.25rem;
+  }
+  .tools-grid-5 > .tool-dock-item { grid-column: span 2; }
+  .tools-grid-5 > .tool-dock-item:nth-child(4) { grid-column: 2 / span 2; }
+  .tools-grid-5 > .tool-dock-item:nth-child(5) { grid-column: 4 / span 2; }
+}
+
 @media (max-width: 640px) {
   .tools-grid-6 {
     grid-template-columns: repeat(2, 1fr);
   }
+  /* Mobile: 2 + 2 + 1, last card centred */
+  .tools-grid-5 {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.75rem 1rem;
+  }
+  .tools-grid-5 > .tool-dock-item:nth-child(4) { grid-column: span 2; }
+  .tools-grid-5 > .tool-dock-item:nth-child(5) { grid-column: 2 / span 2; }
 }
 
 @media (max-width: 420px) {
@@ -4345,6 +4374,20 @@ p, .about-bio, .section-desc, .companion-desc, .flagship-abstract {
   transition: transform 0.35s ease, filter 0.35s ease;
 }
 
+/* Optical-size corrections */
+/* IMSLP is a wide wordmark (176:74); let it use more width than the square frame */
+.tool-brand-img[src$="imslp.svg"] {
+  width: 74px;
+  max-width: none;
+  flex: none;
+}
+
+/* DaVinci's dark tile blends into the dark page; add a faint light edge */
+.tool-brand-img[src$="davinci-resolve.png"],
+.tool-dock-item:hover .tool-brand-img[src$="davinci-resolve.png"] {
+  filter: drop-shadow(0 0 1px rgba(232, 224, 208, 0.55)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+}
+
 /* Tool Label (Visible at Rest) */
 .tool-name {
   font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
@@ -4406,7 +4449,7 @@ p, .about-bio, .section-desc, .companion-desc, .flagship-abstract {
 .tool-dock-item:focus-within .tool-capability,
 .tool-dock-item.is-active .tool-capability {
   opacity: 1;
-  max-height: 95px;
+  max-height: 110px;
   transform: translateY(0);
   margin-top: 0.55rem;
 }
@@ -6284,7 +6327,8 @@ body {
     box-shadow 0.38s ease !important;
 }
 
-.tools-grid-6:has(.tool-dock-item:hover) .tool-dock-item:not(:hover) {
+.tools-grid-6:has(.tool-dock-item:hover) .tool-dock-item:not(:hover),
+.tools-grid-5:has(.tool-dock-item:hover) .tool-dock-item:not(:hover) {
   opacity: 0.35 !important;
   filter: grayscale(0.4) brightness(0.75) !important;
 }
@@ -6304,7 +6348,7 @@ body {
 }
 
 .tool-dock-item.revealed {
-  animation: velvetSink 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: velvetSink 0.65s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms) both;
 }
 
 @keyframes velvetSink {

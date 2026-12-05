@@ -1578,21 +1578,23 @@ function initScrollAnimations() {
   const prefersReducedMotion =
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Stagger delay for direct grid children. The index wraps every 6 cards so a
+  // Stagger delay for direct grid children. The index wraps per row so a
   // card far down a long grid never waits seconds for its entrance (row ripple).
   const grids = document.querySelectorAll(
-    '.works-grid, .certificates-grid, .languages-grid, .honors-list, .honors-grid-3, .pillars-grid, .tools-grid-6, .research-companion-grid, .skills-section'
+    '.works-grid, .certificates-grid, .languages-grid, .honors-list, .honors-grid-3, .pillars-grid, .tools-grid-6, .tools-grid-5, .research-companion-grid, .skills-section'
   );
   grids.forEach(grid => {
+    const cols = grid.classList.contains('tools-grid-5') ? 5 : 6;
     Array.from(grid.children).forEach((child, i) => {
-      child.style.setProperty('--delay', `${(i % 6) * 65}ms`);
+      child.style.setProperty('--delay', `${(i % cols) * 65}ms`);
     });
   });
 
   // Also ensure .tool-dock-item elements are observed for Horological Velvet Sinking entrance
   document.querySelectorAll('.tool-dock-item').forEach((item, idx) => {
+    const mod = item.closest('.tools-grid-5') ? 5 : 6;
     item.classList.add('reveal');
-    item.style.setProperty('--delay', `${(idx % 6) * 65}ms`);
+    item.style.setProperty('--delay', `${(idx % mod) * 65}ms`);
   });
 
   // Once the entrance transition has finished, mark the element "settled" so CSS
